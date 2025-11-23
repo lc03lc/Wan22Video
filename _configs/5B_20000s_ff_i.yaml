@@ -1,0 +1,40 @@
+experiment_project: 'InteractionVideo-Wan-Style'
+experiment_name: '14B_20000step'
+model_id:    '/raid/share_model/Wan2.2-T2V-A14B-Diffusers'
+# model_id:    "/raid/share_model/Wan2.2-TI2V-5B-Diffusers"
+output_root: '/mnt/nfs/workspace/lc/Video_Train/InteractionVideo/_output_results'
+use_DiffSynth: True
+use_drop_text: True
+use_lora: True
+
+
+training:
+  resume_path: ~
+  batch_size: 2
+  max_steps: 20000
+  warmup_steps: 10
+  learning_rate: 1e-4
+  weight_decay: 1e-2 # 一般和学习率差两个数量级
+  save_val_interval_steps: 1000 # 保存以及验证的步数
+  accumulate_grad_batches: 2
+  gradient_clip_val: ~
+  precision: "bf16-mixed"
+  accelerator: "auto"
+  strategy: 'auto' # deepspeed 会更节省内存
+  gradient_checkpointing: True
+  benchmark: False
+
+dataset:
+  video_root:  '/mnt/nfs/workspace/lc/Video_Train/Datasets/style1000_wan22/style1000_wan22_testset/video_destyle_512x512_24fps_81f'
+  video_root2: '/mnt/nfs/workspace/lc/Video_Train/Datasets/style1000_wan22/style1000_wan22_testset/video_style_512x512_24fps_81f'
+  first_root:  '/mnt/nfs/workspace/lc/Video_Train/Datasets/style1000_wan22/style1000_wan22_testset/img_style'
+  # first_root: ''
+  is_one2three: True
+  height: 512
+  width: 512
+  sample_n_frames: 81
+  fps: 24
+  num_workers: 8
+  shuffle: True
+  drop_last: True 
+  pin_memory: True

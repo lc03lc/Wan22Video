@@ -1,0 +1,5 @@
+outputs
+data
+trash
+**/__pycache__/
+checkpoints
